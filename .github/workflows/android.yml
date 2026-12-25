@@ -1,3 +1,17 @@
+name: Build PPSSPP Android
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
       - name: Set up Android SDK & NDK
         uses: android-actions/setup-android@v3
 
@@ -13,3 +27,9 @@
       - name: Build APK
         working-directory: android
         run: chmod +x ./gradlew && ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ppsspp-apk
+          path: android/**/build/outputs/apk/**.apk
